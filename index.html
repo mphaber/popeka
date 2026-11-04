@@ -757,6 +757,23 @@
       }
       #mapHomeBtn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2456C4, 0 5px 10px rgba(20, 55, 140, 0.18), inset 0 2px 0 rgba(255,255,255,0.62); }
       .map-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      /* One-window fix (Nov 2026): on short viewports the front door
+         tightens so every home control fits inside one window with no
+         scrolling. Unaided, the Share button's bottom edge sits at
+         709px, so this covers every height below that with a little
+         margin; taller viewports (390x844 phones, desktop) are
+         completely unchanged. Only home-screen pieces are touched:
+         the logo lockup shrinks a touch, stack padding and gaps
+         narrow, and the three gel buttons get slightly shorter.
+         Colors, behavior, and every feature stay exactly as they are. */
+      @media (max-height: 720px) {
+        #homeScreen { padding-top: calc(72px + env(safe-area-inset-top, 0px)); padding-bottom: 20px; }
+        .home-logo { font-size: clamp(52px, 16vw, 96px); padding: 24px 7px 30px; margin-bottom: 28px; }
+        .home-actions { gap: 11px; }
+        .home-primary { padding: 13px 20px 12px; }
+        .home-secondary { padding: 12px 18px; }
+        .home-share { padding: 10px 18px; }
+      }
     </style>
   <style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:30px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
 </head>
