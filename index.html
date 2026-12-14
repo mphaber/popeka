@@ -234,7 +234,7 @@
       .haptic-switch:active span { transform: translateX(0) scale(0.92); }
       .haptic-switch.on:active span { transform: translateX(26px) scale(0.92); }
 
-      main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 10px 14px 8px; }
+      main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 6px 14px 8px; }
       #mapScreen, #gameScreen { padding-top: calc(68px + env(safe-area-inset-top, 0px)); }
 
       /* ---------- map ---------- */
@@ -293,7 +293,7 @@
       .lvl-lock svg { width: 20px; height: 20px; fill: var(--gdeep, var(--ink)); }
 
       /* ---------- game ---------- */
-      #groupLine { text-align: center; margin-bottom: 10px; }
+      #groupLine { text-align: center; margin-bottom: 6px; }
       #groupLine span {
         display: inline-block;
         font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 15px;
@@ -305,7 +305,7 @@
         box-shadow: 0 3px 0 var(--gdeep, var(--ink)), 0 8px 14px rgba(46, 36, 71, 0.14), inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -4px 8px rgba(30, 10, 60, 0.14);
         text-shadow: 0 1px 2px rgba(30, 10, 60, 0.25);
       }
-      #hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+      #hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 6px; }
       .chip {
         border: 2.5px solid var(--cream); border-radius: 999px;
         padding: 5px 13px; font-weight: 900; font-size: 14.5px; white-space: nowrap;
@@ -321,8 +321,15 @@
       .taps-left { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-left: 7px; }
       .taps-left.low { color: #D92662; animation: chipNudge 0.9s ease-in-out infinite alternate; }
       /* Preview: the prompt lives in a reserved slot of fixed height, so
-         showing or hiding any prompt never moves or resizes the board. */
-      #promptSlot { min-height: 84px; display: flow-root; }
+         showing or hiding any prompt never moves or resizes the board.
+         Preview 2: the reservation is the prompt bar's MEASURED footprint
+         (bar height + its 8px bottom margin) plus 4px of slack, per
+         width: the bar renders 63px tall on wide screens, 67px at phone
+         widths (two-line texts), and 88px at 360px (the longest mechanic
+         reminder wraps to three lines). */
+      #promptSlot { min-height: 75px; display: flow-root; }
+      @media (max-width: 480px) { #promptSlot { min-height: 79px; } }
+      @media (max-width: 380px) { #promptSlot { min-height: 100px; } }
       #promptBar {
         display: flex; align-items: center; gap: 10px;
         background:
@@ -330,7 +337,7 @@
           linear-gradient(92deg, #9B5DE5, #F15BB5);
         color: var(--cream);
         border: 3px solid var(--cream);
-        border-radius: 18px; padding: 10px 12px 10px 16px; margin: 0 auto 12px;
+        border-radius: 18px; padding: 10px 12px 10px 16px; margin: 0 auto 8px;
         max-width: 520px;
         box-shadow: 0 4px 0 #7430C9, 0 12px 22px rgba(80, 20, 130, 0.20), inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -6px 11px rgba(70, 10, 90, 0.16);
         animation: promptIn 0.3s ease-out;
@@ -477,7 +484,7 @@
         text-shadow: 0 2px 0 #fff;
       }
       @keyframes arrowBounce { from { margin-top: 0; } to { margin-top: 7px; } }
-      #controls { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+      #controls { display: flex; gap: 10px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
       /* Every button in the app wears the same gel as the front door:
          a glossy gradient face, a cream outline, a thick bottom edge in
          a deep shade of its own colors, and the springy squash press.
@@ -798,6 +805,32 @@
       }
     </style>
   <style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:30px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
+  <style>
+      /* Preview 2: at narrow widths the site navs, HUD chips and control
+         buttons wrap into extra rows, and at short heights that chrome
+         pushes the board and controls off the first view even with
+         measured board sizing. Below 480px wide those pieces wear a
+         compact cut (slimmer nav padding and type, one-row controls,
+         tighter chips), and on short screens the game screen's top
+         padding tightens. Desktop and tall phones are unchanged. This
+         block sits after the nav stylesheet so its overrides win. */
+      @media (max-width: 480px) {
+        .rs-nav .rs-in { padding: 6px 12px; gap: 10px; }
+        .rs-nav img.rs-logoimg { height: 24px; }
+        .rs-links { gap: 12px; }
+        .rs-links a { font-size: .85rem; }
+        .rs-subnav .rs-in { padding: 5px 10px; gap: 2px; }
+        .rs-subnav a { font-size: .78rem; padding: 2px 6px; }
+        .rs-subnav .rs-cur { font-size: .78rem; padding: 2px 6px; }
+        .chip { padding: 4px 10px; font-size: 13.5px; }
+        .chip b { font-size: 14.5px; }
+        #controls { gap: 8px; }
+        #controls .ctl-btn { padding: 9px 12px; font-size: 15px; gap: 6px; }
+      }
+      @media (max-height: 720px) {
+        #gameScreen { padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
+      }
+  </style>
 </head>
   <body>
 <nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://realsparks.net/logo.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/">Games</a><a href="https://www.linkedin.com/in/matthewhaber/" target="_blank" rel="noopener">LinkedIn</a></div></div></nav>
@@ -2109,7 +2142,27 @@
       function layout() {
         if (!cur.cfg) return;
         var wrapW = Math.min(window.innerWidth - 24, 600) - 6;
-        var maxH = Math.max(250, window.innerHeight - 330) - 6;
+        var maxH;
+        if (!gameScreen.classList.contains('hidden')) {
+          /* Preview 2: size from the MEASURED chrome instead of a flat
+             330px guess. The board wrapper's document top (rect.top +
+             scrollY) is scroll-independent and does not depend on the
+             board's own height, so sizing from it cannot feed back into
+             itself. Reserve the controls row (height + its top margin)
+             and a small bottom margin; the copyright footer may stay
+             below the fold. Falls back to the old guess if the wrapper
+             cannot be measured. */
+          var wrapEl = $('boardWrap'), ctlEl = $('controls');
+          var boardTop = wrapEl ? wrapEl.getBoundingClientRect().top + window.scrollY : 0;
+          var ctlH = 64;
+          if (ctlEl) {
+            var ctlStyle = window.getComputedStyle ? getComputedStyle(ctlEl) : null;
+            ctlH = ctlEl.offsetHeight + (ctlStyle ? (parseFloat(ctlStyle.marginTop) || 0) : 0);
+          }
+          maxH = boardTop > 0 ? (window.innerHeight - boardTop - ctlH - 14) - 6 : Math.max(250, window.innerHeight - 330) - 6;
+        } else {
+          maxH = Math.max(250, window.innerHeight - 330) - 6;
+        }
         cell = Math.max(28, Math.floor(Math.min(wrapW / cur.cfg.cols, maxH / cur.cfg.rows)));
         boardEl.style.width = (cur.cfg.cols * cell + 6) + 'px';
         boardEl.style.height = (cur.cfg.rows * cell + 6) + 'px';
@@ -2305,7 +2358,17 @@
         promptMode = mode;
       }
       function hidePrompt() { promptBar.classList.add('hidden'); promptMode = null; clearTutRing(); }
-      function clearTutRing() {
+      /* Ring ownership: every ringCells() call takes the current sequence
+         number as its token, and every clear advances it. A timed clear
+         carries the token of the ring it was scheduled for and only fires
+         while that ring is still current. Without this, a settle outline's
+         1200ms clear could land just after a "What will touch?" ring was
+         set (two pops about 1.2s apart) and erase the question's ring
+         almost as soon as it appeared. */
+      var tutRingSeq = 0;
+      function clearTutRing(onlySeq) {
+        if (onlySeq !== undefined && onlySeq !== tutRingSeq) return;
+        tutRingSeq++;
         if (tutCells) {
           tutCells.forEach(function (p) {
             var col = cur.board[p[0]];
@@ -2321,6 +2384,7 @@
       function ringCells(cellsArr, withArrow) {
         clearTutRing();
         tutCells = cellsArr;
+        var mySeq = tutRingSeq;
         var topCell = cellsArr[0];
         cellsArr.forEach(function (p) {
           var el = bubbleEls[cur.board[p[0]][p[1]].id];
@@ -2333,6 +2397,7 @@
           arrowEl.style.top = (ctr.y - cell / 2 - 4) + 'px';
           arrowEl.classList.remove('hidden');
         }
+        return mySeq;
       }
       /* ============ in-game introductions for new mechanics ============
          The first time a level introduces a new kind of bubble, the game
@@ -2498,6 +2563,11 @@
          general new-group settle outline. Nothing here blocks input,
          shows a modal, or makes a sound. */
       var TOUCH_NOUNS = ['stars', 'orange bubbles', 'suns', 'flowers', 'waves', 'moons', 'diamonds', 'hearts'];
+      /* Preview 2 copy test A: the question names only the group about
+         to be popped; the board itself answers what will touch. */
+      var TOUCH_POP_NOUNS = ['red stars', 'oranges', 'yellow suns', 'green flowers', 'aqua waves', 'blue moons', 'purple diamonds', 'pink hearts'];
+      /* Preview 2 copy test B: biggest-pop line counts symbol nouns. */
+      var POP_COUNT_NOUNS = ['stars', 'oranges', 'suns', 'flowers', 'waves', 'moons', 'diamonds', 'hearts'];
       function groupKeyOf(cellsArr) {
         return cellsArr.map(function (p) { return p[0] + ',' + p[1]; }).sort().join('|');
       }
@@ -2602,8 +2672,8 @@
           if (promptMode === 'touch') hidePrompt();
           var formed = largestGroupOfColor(pc);
           if (formed) {
-            ringCells(formed, false);
-            setTimeout(function () { clearTutRing(); }, 1600);
+            var payoffSeq = ringCells(formed, false);
+            setTimeout(function () { clearTutRing(payoffSeq); }, 1600);
           }
           save.tutorial.touch = true;
           persist();
@@ -2615,14 +2685,14 @@
             if (promptMode === 'l1b') hidePrompt();
             touchShown = { key: groupKeyOf(setup.gCells), gColor: setup.gColor, cColor: setup.cColor };
             ringCells(setup.gCells, false);
-            showPrompt('What will the ' + TOUCH_NOUNS[setup.cColor] + ' do if the ' + PALETTE[setup.gColor].name + ' bubbles go?', 'touch');
+            showPrompt('What will touch if you pop the ' + TOUCH_POP_NOUNS[setup.gColor] + '?', 'touch');
             return;
           }
         }
         var merged = largestMergedGroup();
         if (merged) {
-          ringCells(merged, false);
-          setTimeout(function () { clearTutRing(); }, 1200);
+          var settleSeq = ringCells(merged, false);
+          setTimeout(function () { clearTutRing(settleSeq); }, 1200);
         }
       }
 
@@ -2847,7 +2917,7 @@
            (celebration farewell pops never count) and the personal-best
            story, read from prevBest before this clear overwrote it. */
         $('winBiggest').textContent = attemptBiggest.size > 0
-          ? 'Biggest pop - ' + attemptBiggest.size + ' ' + (attemptBiggest.color === null || attemptBiggest.color === undefined || attemptBiggest.color < 0 ? 'Rainbow ✦' : PALETTE[attemptBiggest.color].name + ' ' + PALETTE[attemptBiggest.color].sym)
+          ? 'Biggest pop · ' + attemptBiggest.size + ' ' + (attemptBiggest.color === null || attemptBiggest.color === undefined || attemptBiggest.color < 0 ? 'Rainbow ✦' : POP_COUNT_NOUNS[attemptBiggest.color])
           : '';
         $('winBest').textContent = prevBest === undefined
           ? 'First clear!'
@@ -2887,6 +2957,10 @@
           topbarEl.style.setProperty('--tb', hexA(gf.t.tint, 0.94));
         }
         window.scrollTo(0, 0);
+        /* Preview 2: entering the game screen re-runs layout() so the
+           board is sized from chrome measured with this screen visible
+           (startLevel also calls layout() right after). */
+        if (which === 'game') layout();
         musicSync();
       }
       function startLevel(n, fresh) {
