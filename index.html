@@ -313,9 +313,16 @@
       }
       .chip b { font-family: "Fredoka", sans-serif; font-size: 16px; }
       .chip:nth-child(1) { --chip-edge: #E04A7C; background: radial-gradient(ellipse 84% 58% at 50% -12%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 58%), linear-gradient(160deg, #FFF3F8 0%, #FFE0EC 100%); }
-      .chip:nth-child(2) { --chip-edge: #D97A06; background: radial-gradient(ellipse 84% 58% at 50% -12%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 58%), linear-gradient(160deg, #FFF8EC 0%, #FFE7C7 100%); }
-      .chip:nth-child(3) { --chip-edge: #2FA84F; background: radial-gradient(ellipse 84% 58% at 50% -12%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 58%), linear-gradient(160deg, #F0FCF4 0%, #D5F5E3 100%); }
-      .chip:nth-child(4) { --chip-edge: #3D6BD8; background: radial-gradient(ellipse 84% 58% at 50% -12%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 58%), linear-gradient(160deg, #F0F5FF 0%, #D9E6FF 100%); }
+      .chip:nth-child(2) { --chip-edge: #2FA84F; background: radial-gradient(ellipse 84% 58% at 50% -12%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 58%), linear-gradient(160deg, #F0FCF4 0%, #D5F5E3 100%); }
+      .chip:nth-child(3) { --chip-edge: #3D6BD8; background: radial-gradient(ellipse 84% 58% at 50% -12%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 58%), linear-gradient(160deg, #F0F5FF 0%, #D9E6FF 100%); }
+      /* Preview: taps-left is a quiet footnote inside the taps chip, not a
+         headline number; it only speaks up (warning color + nudge) when
+         the budget runs low. */
+      .taps-left { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-left: 7px; }
+      .taps-left.low { color: #D92662; animation: chipNudge 0.9s ease-in-out infinite alternate; }
+      /* Preview: the prompt lives in a reserved slot of fixed height, so
+         showing or hiding any prompt never moves or resizes the board. */
+      #promptSlot { min-height: 84px; display: flow-root; }
       #promptBar {
         display: flex; align-items: center; gap: 10px;
         background:
@@ -417,6 +424,20 @@
       @keyframes tutPulse {
         from { transform: scale(1); box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent), inset -3px -5px 8px rgba(0,0,0,0.20), inset 3px 5px 7px rgba(255,255,255,0.45); }
         to { transform: scale(1.09); box-shadow: 0 0 0 3px #fff, 0 0 0 9px var(--accent), inset -3px -5px 8px rgba(0,0,0,0.20), inset 3px 5px 7px rgba(255,255,255,0.45); }
+      }
+      /* Preview: a leftover single's farewell in the sparkly finish: it
+         floats up and fades away instead of bursting like a group pop. */
+      .face.farewell { animation: farewellAnim 0.32s ease-out forwards; }
+      @keyframes farewellAnim {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        55% { transform: translateY(-26%) scale(1.07); opacity: 0.85; }
+        100% { transform: translateY(-52%) scale(0.9); opacity: 0; }
+      }
+      /* Preview: soft one-shot outline pulse for a lone bubble tap. */
+      .face.lone { animation: lonePulse 0.7s ease-in-out; }
+      @keyframes lonePulse {
+        0%, 100% { box-shadow: inset -3px -5px 8px rgba(0,0,0,0.20), inset 3px 5px 7px rgba(255,255,255,0.55), 0 3px 6px rgba(30,20,60,0.18); }
+        45% { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--accent), inset -3px -5px 8px rgba(0,0,0,0.20), inset 3px 5px 7px rgba(255,255,255,0.45); }
       }
       .spark { position: absolute; border-radius: 50%; z-index: 5; pointer-events: none; }
       .pop-ring { position: absolute; border-radius: 50%; border: 3px solid #fff; z-index: 5; pointer-events: none; box-sizing: border-box; }
@@ -521,7 +542,9 @@
       .win-stars .on:nth-child(2) { animation-delay: 0.14s; }
       .win-stars .on:nth-child(3) { animation-delay: 0.28s; }
       @keyframes starPop { from { transform: scale(0) rotate(-40deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
-      .win-stats { text-align: center; color: var(--muted); font-weight: 900; font-size: 16px; margin: 6px 0 16px; }
+      .win-stats { text-align: center; color: var(--muted); font-weight: 900; font-size: 16px; margin: 6px 0 3px; }
+      .win-detail { text-align: center; color: var(--muted); font-weight: 900; font-size: 15.5px; margin: 1px 0 0; }
+      .win-detail.best { color: #2FA84F; }
       .win-score { text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 23px; margin-bottom: 4px; }
       .panel .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
       .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 12px 0 4px; }
@@ -551,13 +574,12 @@
         .lvl-card { background: radial-gradient(ellipse 90% 52% at 50% -10%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 58%), linear-gradient(165deg, #2E2F52 0%, #23243F 100%); color: var(--ink); }
         .lvl-num { color: var(--gc, var(--ink)); }
         .chip:nth-child(1) { background: var(--chip); border-color: #8A4A66; }
-        .chip:nth-child(2) { background: var(--chip); border-color: #8A5A24; }
-        .chip:nth-child(3) { background: var(--chip); border-color: #2F7A50; }
-        .chip:nth-child(4) { background: var(--chip); border-color: #3D5AA8; }
+        .chip:nth-child(2) { background: var(--chip); border-color: #2F7A50; }
+        .chip:nth-child(3) { background: var(--chip); border-color: #3D5AA8; }
         footer { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .bubble, .face.burst, .float-txt, .face.tut, #arrowHint, .face.rainbow, .win-stars .on, .backdrop-bub { animation-duration: 0.01s !important; }
+        .bubble, .face.burst, .float-txt, .face.tut, .face.farewell, .face.lone, #arrowHint, .face.rainbow, .win-stars .on, .backdrop-bub { animation-duration: 0.01s !important; }
         .bubble { transition-duration: 0.01s; }
         .home-logo .hl { animation: none !important; }
         .logo-deco { animation: none !important; }
@@ -840,14 +862,15 @@
       <section id="gameScreen" class="hidden">
         <div id="groupLine"><span id="groupLineTxt"></span></div>
         <div id="hud">
-          <span class="chip" id="tapsChip">Taps left <b id="hudTapsLeft">0</b></span>
-          <span class="chip">Par <b id="hudPar">0</b></span>
+          <span class="chip" id="tapsChip">Taps used <b id="hudTapsUsed">0</b> · Par <b id="hudPar">0</b><span class="taps-left" id="tapsLeftNote"></span></span>
           <span class="chip">Bubbles left <b id="hudLeft">0</b></span>
           <span class="chip">Score <b id="hudScore">0</b></span>
         </div>
-        <div id="promptBar" class="hidden">
-          <span id="promptText"></span>
-          <button id="promptOk">Got it</button>
+        <div id="promptSlot">
+          <div id="promptBar" class="hidden">
+            <span id="promptText"></span>
+            <button id="promptOk">Got it</button>
+          </div>
         </div>
         <div id="boardWrap">
           <div id="board">
@@ -880,7 +903,7 @@
         <h2>How to play</h2>
         <p>Tap a group of two or more bubbles of the same color and the whole group pops.</p>
         <p>Bubbles above fall down to fill the gaps, and empty columns slide over to close up.</p>
-        <p>Clear the whole board to finish the level. If only single bubbles are left, they pop on their own in a sparkly finish, so you can never get stuck.</p>
+        <p>Clear the whole board to finish the level. If only single bubbles are left, they pop on their own in a sparkly finish, so you can never get stuck. We call it "Last one's on us."</p>
         <p>Rainbow bubbles match every color at once.</p>
         <p>Boom bubbles (with the spark badge) pop everything touching the group when their group pops.</p>
         <p>Ice bubbles do not pop until two pops next to them melt the ice away.</p>
@@ -926,6 +949,8 @@
         <div class="win-stars" id="winStars"></div>
         <div class="win-score" id="winScore"></div>
         <div class="win-stats" id="winStats"></div>
+        <div class="win-detail" id="winBiggest"></div>
+        <div class="win-detail best" id="winBest"></div>
         <div class="win-unlock" id="winUnlock"></div>
         <div class="btn-row">
           <button id="winNext" class="ctl-btn primary">Next level</button>
@@ -1985,6 +2010,13 @@
       var cur = { level: 0, cfg: null, par: 0, budget: 12, totalCells: 0, board: [], taps: 0, score: 0 };
       var bubbleEls = {}, nextId = 1, undoStack = [], animating = false, finished = false;
       var cell = 44, promptMode = null, tutCells = null;
+      /* Preview state: biggest pop of the current attempt (win panel),
+         pre-pop group membership by bubble id (merge outline), the
+         level-1 "What will touch?" beat, the lone-bubble cue timer, and
+         last-rendered positions (landing settle). None of this is saved
+         except the two tutorial flags under save.tutorial. */
+      var attemptBiggest = { size: 0, color: -1 };
+      var preGroupOf = null, touchShown = null, touchPayoff = null, loneCueTimer = null, prevPos = {};
 
       function plainOf(board) { return board.map(function (col) { return col.map(function (b) { return { c: b.color, b: !!b.boom, i: b.ice || 0, z: !!b.zap, t: b.twin ? [b.twin[0], b.twin[1]] : null }; }); }); }
       function liveFromPlain(v) {
@@ -2097,17 +2129,38 @@
             updateFaceVisual(el, bub, bubPx);
             el.style.transform = 'translate(' + (c * cell + 1.5) + 'px,' + ((rows - 1 - r) * cell + 1.5) + 'px)';
             el.style.zIndex = 1;
+            /* Preview: landing settle. A bubble that fell or slid in this
+               render gets one soft squash-and-recover on its face (WAAPI,
+               so the positioning transform and the pop timing chain are
+               untouched). Skipped under reduced motion and on bubbles
+               that are mid-burst. */
+            var prevP = prevPos[bub.id];
+            if (animate && prevP && (prevP[0] !== c || prevP[1] !== r) && !reducedMotion()) {
+              var faceEl = el.firstChild;
+              if (faceEl && !faceEl.classList.contains('burst')) {
+                try {
+                  faceEl.animate([
+                    { transform: 'scale(1.07, 0.85)' },
+                    { transform: 'scale(0.97, 1.04)', offset: 0.55 },
+                    { transform: 'scale(1, 1)' }
+                  ], { duration: 190, easing: 'ease-out' });
+                } catch (e) { /* ignore */ }
+              }
+            }
+            prevPos[bub.id] = [c, r];
           });
         });
         Object.keys(bubbleEls).forEach(function (id) {
-          if (!seen[id]) { bubbleEls[id].remove(); delete bubbleEls[id]; }
+          if (!seen[id]) { bubbleEls[id].remove(); delete bubbleEls[id]; delete prevPos[id]; }
         });
         if (!animate) { void boardEl.offsetWidth; boardEl.classList.remove('noanim'); }
       }
       function updateHUD() {
         var left = Math.max(0, cur.budget - cur.taps);
-        $('hudTapsLeft').textContent = left;
-        $('tapsChip').classList.toggle('low', left <= 5 && !finished);
+        $('hudTapsUsed').textContent = cur.taps;
+        var leftNote = $('tapsLeftNote');
+        leftNote.textContent = left + ' left';
+        leftNote.classList.toggle('low', left <= 5 && !finished);
         $('hudPar').textContent = cur.par;
         $('hudLeft').textContent = countCells();
         $('hudScore').textContent = cur.score;
@@ -2438,7 +2491,147 @@
           setTimeout(function () { if (promptMode === 'l1b') hidePrompt(); }, 3400);
         }
       }
-      $('promptOk').addEventListener('click', function () { hidePrompt(); });
+      /* ================= preview: settle feedback =================
+         Runs once after every pop has fully settled (postPop has already
+         had its say). Three quiet jobs, in priority order: the level-1
+         "What will touch?" payoff, the level-1 setup question, and the
+         general new-group settle outline. Nothing here blocks input,
+         shows a modal, or makes a sound. */
+      var TOUCH_NOUNS = ['stars', 'orange bubbles', 'suns', 'flowers', 'waves', 'moons', 'diamonds', 'hearts'];
+      function groupKeyOf(cellsArr) {
+        return cellsArr.map(function (p) { return p[0] + ',' + p[1]; }).sort().join('|');
+      }
+      /* Simulate removing a group from a plain board (the game's own
+         resolvePop for the pop set, then gravity and column collapse
+         exactly as applyPopLive does), keeping cell object identity so
+         group provenance tags survive. */
+      function simulatePlain(board, groupCells) {
+        var res = resolvePop(board, groupCells);
+        var rm = {};
+        res.popped.forEach(function (p) { rm[p[0] + ',' + p[1]] = true; });
+        var out = [];
+        board.forEach(function (col, c) {
+          var nc = col.filter(function (cell, r) { return !rm[c + ',' + r]; });
+          if (nc.length) out.push(nc);
+        });
+        return out;
+      }
+      /* A "setup move": a group G whose removal forms a group of some
+         color C at least 2 bigger than C's largest current group, by
+         joining members of at least two different current C groups.
+         Among candidates, prefer the most leveraged (biggest result
+         from the smallest removal), then the biggest result. */
+      function findSetupMove(plain) {
+        var groups = findGroups(plain);
+        var tagged = plain.map(function (col) {
+          return col.map(function (cell) {
+            return { c: cell.c, b: !!cell.b, i: cell.i || 0, z: !!cell.z, t: cell.t ? [cell.t[0], cell.t[1]] : null, tag: -1 };
+          });
+        });
+        groups.forEach(function (g, gi) {
+          g.forEach(function (p) { tagged[p[0]][p[1]].tag = gi; });
+        });
+        var curBest = {};
+        groups.forEach(function (g) {
+          if (g.length < 2) return;
+          var col = dominantColor(g, plain);
+          if (col === null || col === RAINBOW) return;
+          if (!curBest[col] || g.length > curBest[col]) curBest[col] = g.length;
+        });
+        var best = null;
+        groups.forEach(function (g) {
+          if (g.length < 2) return;
+          var gCol = dominantColor(g, plain);
+          if (gCol === null || gCol === RAINBOW) return;
+          var sim = simulatePlain(tagged, g);
+          findGroups(sim).forEach(function (h) {
+            if (h.length < 2) return;
+            var col = dominantColor(h, sim);
+            if (col === null || col === RAINBOW) return;
+            if (h.length < (curBest[col] || 1) + 2) return;
+            var tags = {};
+            h.forEach(function (p) {
+              var cell = sim[p[0]][p[1]];
+              if (cell && cell.tag >= 0 && cellColors(cell).indexOf(col) >= 0) tags[cell.tag] = true;
+            });
+            if (Object.keys(tags).length < 2) return;
+            var cand = { gCells: g, gColor: gCol, cColor: col, resultSize: h.length };
+            if (!best ||
+                (cand.resultSize - cand.gCells.length) > (best.resultSize - best.gCells.length) ||
+                ((cand.resultSize - cand.gCells.length) === (best.resultSize - best.gCells.length) && cand.resultSize > best.resultSize)) {
+              best = cand;
+            }
+          });
+        });
+        return best;
+      }
+      function largestGroupOfColor(colIdx) {
+        var plain = plainOf(cur.board), best = null;
+        findGroups(plain).forEach(function (g) {
+          if (g.length >= 2 && dominantColor(g, plain) === colIdx && (!best || g.length > best.length)) best = g;
+        });
+        return best;
+      }
+      function largestMergedGroup() {
+        if (!preGroupOf) return null;
+        var plain = plainOf(cur.board), best = null;
+        findGroups(plain).forEach(function (g) {
+          if (g.length < 4) return;
+          var seen = {};
+          g.forEach(function (p) {
+            var b = cur.board[p[0]] && cur.board[p[0]][p[1]];
+            if (b && preGroupOf[b.id] !== undefined) seen[preGroupOf[b.id]] = true;
+          });
+          if (Object.keys(seen).length >= 2 && (!best || g.length > best.length)) best = g;
+        });
+        return best;
+      }
+      function previewSettle() {
+        if (touchPayoff !== null && touchPayoff !== undefined && finished) {
+          /* The questioned group was popped and it ended the level: the
+             beat landed, just without a board left to outline. */
+          save.tutorial.touch = true;
+          persist();
+          touchPayoff = null;
+          return;
+        }
+        if (finished || animating || !cur.level) return;
+        if (touchPayoff !== null && touchPayoff !== undefined) {
+          var pc = touchPayoff;
+          touchPayoff = null;
+          if (promptMode === 'touch') hidePrompt();
+          var formed = largestGroupOfColor(pc);
+          if (formed) {
+            ringCells(formed, false);
+            setTimeout(function () { clearTutRing(); }, 1600);
+          }
+          save.tutorial.touch = true;
+          persist();
+          return;
+        }
+        if (cur.level === 1 && !save.tutorial.touch && !touchShown && (promptMode === null || promptMode === 'l1b')) {
+          var setup = findSetupMove(plainOf(cur.board));
+          if (setup) {
+            if (promptMode === 'l1b') hidePrompt();
+            touchShown = { key: groupKeyOf(setup.gCells), gColor: setup.gColor, cColor: setup.cColor };
+            ringCells(setup.gCells, false);
+            showPrompt('What will the ' + TOUCH_NOUNS[setup.cColor] + ' do if the ' + PALETTE[setup.gColor].name + ' bubbles go?', 'touch');
+            return;
+          }
+        }
+        var merged = largestMergedGroup();
+        if (merged) {
+          ringCells(merged, false);
+          setTimeout(function () { clearTutRing(); }, 1200);
+        }
+      }
+
+      $('promptOk').addEventListener('click', function () {
+        /* Preview: dismissing the "What will touch?" question with
+           Got it retires the beat for good; it is a one-time nudge. */
+        if (promptMode === 'touch') { save.tutorial.touch = true; persist(); touchShown = null; }
+        hidePrompt();
+      });
 
       /* ================= persistence of progress ================= */
       function persistProgress() {
@@ -2475,10 +2668,22 @@
           var el = bubbleEls[id];
           if (el) {
             el.firstChild.classList.remove('wiggle');
+            el.firstChild.classList.remove('lone');
             void el.firstChild.offsetWidth;
             el.firstChild.classList.add('wiggle');
+            el.firstChild.classList.add('lone');
           }
           playWiggle();
+          /* Preview: a lone bubble cannot pop, and the tap is free. Say
+             so, gently, but only when the prompt slot is free, and never
+             stack the cue timer on repeated taps. */
+          if (!promptMode && !loneCueTimer) {
+            showPrompt('Find a friend', 'lone');
+            loneCueTimer = setTimeout(function () {
+              loneCueTimer = null;
+              if (promptMode === 'lone') hidePrompt();
+            }, 1400);
+          }
           return;
         }
         doPop(group);
@@ -2487,11 +2692,30 @@
         animating = true;
         if (promptMode === 'l1a') { promptBar.classList.add('hidden'); promptMode = null; }
         var plain = plainOf(cur.board);
+        /* Preview: remember which group each bubble belonged to before
+           this pop, by bubble id, so the settle hook can spot a group
+           that was newly formed by merging. */
+        preGroupOf = {};
+        findGroups(plain).forEach(function (g, gi) {
+          g.forEach(function (p) {
+            var b = cur.board[p[0]] && cur.board[p[0]][p[1]];
+            if (b) preGroupOf[b.id] = gi;
+          });
+        });
+        /* Preview: resolve the "What will touch?" beat against this pop.
+           Popping the questioned group is the payoff; popping anything
+           else quietly retires the question (the beat stays armed). */
+        if (touchShown) {
+          if (groupKeyOf(cellsArr) === touchShown.key) touchPayoff = touchShown.cColor;
+          else if (promptMode === 'touch') hidePrompt();
+          touchShown = null;
+        }
         var res = resolvePop(plain, cellsArr);
         var popped = res.popped, cracked = res.cracked;
         var colorIdx = dominantColor(popped, plain);
         var n = popped.length;
         var pts = n * n * 10;
+        if (n > attemptBiggest.size) attemptBiggest = { size: n, color: colorIdx };
         var poppedIds = popped.map(function (p) { return cur.board[p[0]][p[1]].id; });
         var crackedIds = cracked.map(function (p) { return cur.board[p[0]][p[1]].id; });
         pushUndo();
@@ -2527,7 +2751,7 @@
           updateHUD();
           persistProgress();
           afterFirstPopTutorial();
-          setTimeout(function () { animating = false; updateHUD(); postPop(true); }, 300);
+          setTimeout(function () { animating = false; updateHUD(); postPop(true); previewSettle(); }, 300);
         }, 260);
       }
       function applyPopLive(popped, cracked) {
@@ -2568,6 +2792,14 @@
       async function celebrate() {
         animating = true;
         updateHUD();
+        /* Preview: the first time the sparkly finish runs, name it while
+           it happens. The flag is saved under save.tutorial, so it is a
+           once-ever teaching moment, and old saves simply have it unset. */
+        if (!save.tutorial.lastOne) {
+          save.tutorial.lastOne = true;
+          persist();
+          showPrompt("Last one's on us", 'lastone');
+        }
         var step = 0;
         while (countCells() > 0) {
           var coords = [];
@@ -2577,8 +2809,10 @@
           var el = bubbleEls[bub.id];
           playCeleb(step++);
           spawnSparks(pick[0], pick[1], bub.color === RAINBOW ? null : bub.color);
-          if (el) el.firstChild.classList.add('burst');
-          await wait(115);
+          /* Preview: leftovers float up and fade (their farewell)
+             instead of bursting like a group pop. */
+          if (el) el.firstChild.classList.add('farewell');
+          await wait(160);
           applyPopLive([pick], []);
           render(true);
           updateHUD();
@@ -2589,7 +2823,9 @@
       }
       function completeLevel() {
         finished = true;
+        if (promptMode === 'lastone') hidePrompt();
         var stars = starsFor(cur.taps, cur.par);
+        var prevBest = save.bestTaps[cur.level];
         if (!save.stars[cur.level] || stars > save.stars[cur.level]) save.stars[cur.level] = stars;
         if (save.bestTaps[cur.level] === undefined || cur.taps < save.bestTaps[cur.level]) save.bestTaps[cur.level] = cur.taps;
         delete save.progress[cur.level];
@@ -2607,9 +2843,21 @@
         }).join('');
         $('winScore').textContent = 'Score ' + cur.score;
         $('winStats').textContent = 'You used ' + cur.taps + (cur.taps === 1 ? ' tap' : ' taps') + ' · Par is ' + cur.par + ' taps';
+        /* Preview: celebrate the attempt itself: the biggest single pop
+           (celebration farewell pops never count) and the personal-best
+           story, read from prevBest before this clear overwrote it. */
+        $('winBiggest').textContent = attemptBiggest.size > 0
+          ? 'Biggest pop - ' + attemptBiggest.size + ' ' + (attemptBiggest.color === null || attemptBiggest.color === undefined || attemptBiggest.color < 0 ? 'Rainbow ✦' : PALETTE[attemptBiggest.color].name + ' ' + PALETTE[attemptBiggest.color].sym)
+          : '';
+        $('winBest').textContent = prevBest === undefined
+          ? 'First clear!'
+          : (cur.taps < prevBest ? 'New best! Your fewest taps yet (was ' + prevBest + ')' : 'Your best: ' + prevBest + ' taps');
         $('winNext').classList.toggle('hidden', cur.level >= TOTAL_LEVELS);
         $('winTitle').textContent = cur.level >= TOTAL_LEVELS ? 'You popped them all!' : 'Level complete!';
-        $('winUnlock').textContent = cur.level < TOTAL_LEVELS ? 'Level ' + (cur.level + 1) + ' unlocked!' : 'You finished every level!';
+        var unlockTxt = cur.level < TOTAL_LEVELS ? 'Level ' + (cur.level + 1) + ' unlocked!' : 'You finished every level!';
+        /* Preview: early-world teaser, only while Rainbow is still ahead. */
+        if (cur.level < 9) unlockTxt += ' - Rainbow bubbles arrive at Level 9';
+        $('winUnlock').textContent = unlockTxt;
         winShareText = 'I finished level ' + cur.level + ' in Popeka! with ' + stars + (stars === 1 ? ' star' : ' stars');
         setTimeout(function () { $('winOverlay').classList.remove('hidden'); }, 420);
         updateHUD();
@@ -2650,6 +2898,10 @@
         undoStack = [];
         finished = false;
         animating = false;
+        /* Preview: per-attempt state starts clean. */
+        attemptBiggest = { size: 0, color: -1 };
+        preGroupOf = null; touchShown = null; touchPayoff = null; prevPos = {};
+        if (loneCueTimer) { clearTimeout(loneCueTimer); loneCueTimer = null; }
         hidePrompt();
         pendingIntro = null;
         $('introOverlay').classList.add('hidden');
