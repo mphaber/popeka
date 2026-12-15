@@ -2258,7 +2258,8 @@
         var left = Math.max(0, cur.budget - cur.taps);
         $('hudTapsUsed').textContent = cur.taps;
         var leftNote = $('tapsLeftNote');
-        leftNote.textContent = left + ' left';
+        leftNote.textContent = left + ' taps left';
+        $('tapsChip').setAttribute('aria-label', 'Taps used ' + cur.taps + '. Par ' + cur.par + '. ' + left + ' taps left.');
         leftNote.classList.toggle('low', left <= 5 && !finished);
         $('hudPar').textContent = cur.par;
         $('hudLeft').textContent = countCells();
@@ -2753,7 +2754,7 @@
       function persistProgress() {
         if (finished) { delete save.progress[cur.level]; }
         else if (cur.taps === 0) { delete save.progress[cur.level]; }
-        else { save.progress[cur.level] = { b: plainOf(cur.board), taps: cur.taps, score: cur.score, total: cur.totalCells }; }
+        else { save.progress[cur.level] = { b: plainOf(cur.board), taps: cur.taps, score: cur.score, total: cur.totalCells, u: undoStack }; }
         persist();
       }
 
@@ -3039,6 +3040,9 @@
           cur.taps = prog.taps || 0;
           cur.score = prog.score || 0;
           cur.totalCells = prog.total || countCells();
+          /* Undo history rides along in the progress record (older saves
+             have no u field: they resume with an empty stack). */
+          undoStack = prog.u ? prog.u.slice() : [];
         } else {
           cur.board = gen.board.map(function (col) { return col.map(liveFromPlain); });
           cur.taps = 0;
