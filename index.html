@@ -803,6 +803,37 @@
         .home-secondary { padding: 12px 18px; }
         .home-share { padding: 10px 18px; }
       }
+      /* Short-landscape fix (Dec 2026, GamePix review): the GamePix
+         Small (620x349) and Mobile (640x360) preview iframes are short
+         landscape windows where HEIGHT is the binding constraint, and
+         the front door overflowed them: Start playing partly cut,
+         Levels below the fold. Below 430px tall the front door wears
+         a compact cut: the logo lockup, the three gel buttons, the
+         fixed topbar's buttons and the footer all slim down so Start
+         playing and Levels fit the first view with no scrolling.
+         Every element stays present and tappable (the logo's deco is
+         sized in em, so it scales down with the word on its own), and
+         above 430px tall nothing changes. The matching site-nav
+         compaction for the website build lives in the last style
+         block, after the nav stylesheet it overrides. */
+      @media (max-height: 430px) {
+        #topbar { padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px; }
+        .icon-btn { width: 42px; height: 42px; }
+        #homeScreen { padding-top: calc(56px + env(safe-area-inset-top, 0px)); padding-bottom: 8px; }
+        .home-logo { font-size: 44px; padding: 8px 7px; margin: 0 auto 10px; }
+        .home-actions { gap: 7px; }
+        .home-primary { padding: 7px 16px 6px; border-radius: 20px; }
+        .home-primary .t { font-size: 19px; }
+        .home-primary .t svg { width: 20px; height: 20px; }
+        .home-primary .s { font-size: 12px; }
+        .home-secondary { padding: 7px 16px; border-radius: 19px; }
+        .home-secondary .t { font-size: 16px; }
+        .home-secondary .t svg { width: 19px; height: 19px; }
+        .home-share { padding: 7px 16px; border-radius: 17px; }
+        .home-share .t { font-size: 14px; }
+        .home-share .t svg { width: 17px; height: 17px; }
+        footer { font-size: 12px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+      }
     </style>
   <style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:30px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
   <style>
@@ -829,6 +860,21 @@
       }
       @media (max-height: 720px) {
         #gameScreen { padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
+      }
+      /* Short-landscape fix (Dec 2026): companion to the max-height
+         430px front-door block in the main stylesheet. On the website
+         build the two site navs sit above the front door, so below
+         430px tall they wear the same compact cut; otherwise the
+         shortened home stack still starts too low to fit. This block
+         sits after the nav stylesheet so its overrides win. */
+      @media (max-height: 430px) {
+        .rs-nav .rs-in { padding: 4px 14px; gap: 10px; }
+        .rs-nav img.rs-logoimg { height: 22px; }
+        .rs-links { gap: 14px; }
+        .rs-links a { font-size: .85rem; }
+        .rs-subnav .rs-in { padding: 3px 12px; gap: 2px; }
+        .rs-subnav a { font-size: .78rem; padding: 2px 6px; }
+        .rs-subnav .rs-cur { font-size: .78rem; padding: 2px 6px; }
       }
   </style>
 </head>
