@@ -813,9 +813,7 @@
          playing and Levels fit the first view with no scrolling.
          Every element stays present and tappable (the logo's deco is
          sized in em, so it scales down with the word on its own), and
-         above 430px tall nothing changes. The matching site-nav
-         compaction for the website build lives in the last style
-         block, after the nav stylesheet it overrides. */
+         above 430px tall nothing changes. */
       @media (max-height: 430px) {
         #topbar { padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px; }
         .icon-btn { width: 42px; height: 42px; }
@@ -835,24 +833,15 @@
         footer { font-size: 12px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
       }
     </style>
-  <style>.rs-nav{background:#fff;border-bottom:1px solid #E4E1D8;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:#3F4653}.rs-nav .rs-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;flex-wrap:wrap}.rs-nav a.rs-logo{display:flex;align-items:center}.rs-nav img.rs-logoimg{height:30px;width:auto;display:block}.rs-links{display:flex;gap:22px;flex-wrap:wrap}.rs-links a{color:#3F4653;text-decoration:none;font-weight:600;font-size:.95rem}.rs-links a:hover{color:#E4572E}.rs-subnav{background:#3F4653;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}.rs-subnav .rs-in{max-width:1060px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:7px 20px;flex-wrap:wrap}.rs-subnav a{color:#F2EDE3;text-decoration:none;font-weight:600;font-size:.85rem;padding:3px 9px;border-radius:999px}.rs-subnav a:hover{background:rgba(255,255,255,.16)}.rs-subnav a.rs-all{border:1px solid rgba(255,255,255,.4);color:#fff}.rs-subnav .rs-cur{color:#F5B324;font-weight:700;font-size:.85rem;padding:3px 9px}</style>
   <style>
-      /* Preview 2: at narrow widths the site navs, HUD chips and control
+      /* Preview 2: at narrow widths the HUD chips and control
          buttons wrap into extra rows, and at short heights that chrome
          pushes the board and controls off the first view even with
          measured board sizing. Below 480px wide those pieces wear a
-         compact cut (slimmer nav padding and type, one-row controls,
-         tighter chips), and on short screens the game screen's top
+         compact cut (one-row controls, tighter chips), and on short screens the game screen's top
          padding tightens. Desktop and tall phones are unchanged. This
-         block sits after the nav stylesheet so its overrides win. */
+         */
       @media (max-width: 480px) {
-        .rs-nav .rs-in { padding: 6px 12px; gap: 10px; }
-        .rs-nav img.rs-logoimg { height: 24px; }
-        .rs-links { gap: 12px; }
-        .rs-links a { font-size: .85rem; }
-        .rs-subnav .rs-in { padding: 5px 10px; gap: 2px; }
-        .rs-subnav a { font-size: .78rem; padding: 2px 6px; }
-        .rs-subnav .rs-cur { font-size: .78rem; padding: 2px 6px; }
         .chip { padding: 4px 10px; font-size: 13.5px; }
         .chip b { font-size: 14.5px; }
         #controls { gap: 8px; }
@@ -861,26 +850,34 @@
       @media (max-height: 720px) {
         #gameScreen { padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
       }
-      /* Short-landscape fix (Dec 2026): companion to the max-height
-         430px front-door block in the main stylesheet. On the website
-         build the two site navs sit above the front door, so below
-         430px tall they wear the same compact cut; otherwise the
-         shortened home stack still starts too low to fit. This block
-         sits after the nav stylesheet so its overrides win. */
-      @media (max-height: 430px) {
-        .rs-nav .rs-in { padding: 4px 14px; gap: 10px; }
-        .rs-nav img.rs-logoimg { height: 22px; }
-        .rs-links { gap: 14px; }
-        .rs-links a { font-size: .85rem; }
-        .rs-subnav .rs-in { padding: 3px 12px; gap: 2px; }
-        .rs-subnav a { font-size: .78rem; padding: 2px 6px; }
-        .rs-subnav .rs-cur { font-size: .78rem; padding: 2px 6px; }
+  </style>
+  <style>
+      /* Text return line (Dec 2026 logo rollout, Starlit pattern):
+         in normal flow as the first element of body, above the fixed
+         rainbow backdrop. The fixed topbar is offset by the line's
+         exact 36px height so the two never overlap; the screens'
+         existing top padding then clears the topbar as before. */
+      .ss-topnav {
+        position: relative; z-index: 1;
+        width: 100%; max-width: 640px; margin: 0 auto 10px;
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 0;
+        display: flex; justify-content: space-between; gap: 14px;
+        font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 13.5px; font-weight: 800; line-height: 18px;
       }
+      .ss-topnav a {
+        color: rgba(46, 36, 71, 0.88); text-decoration: none; white-space: nowrap;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      .ss-topnav a:hover, .ss-topnav a:focus-visible { color: #5B21B6; text-decoration: underline; }
+      #topbar { top: calc(36px + env(safe-area-inset-top, 0px)); }
   </style>
 </head>
   <body>
-<nav class="rs-nav" aria-label="Real Sparks"><div class="rs-in"><a class="rs-logo" href="https://realsparks.net/" aria-label="Real Sparks home"><img class="rs-logoimg" src="https://realsparks.net/logo.svg" alt="Real Sparks"></a><div class="rs-links"><a href="https://realsparks.net/about.html">About</a><a href="https://games.realsparks.net/">Games</a><a href="https://www.linkedin.com/in/matthewhaber/" target="_blank" rel="noopener">LinkedIn</a></div></div></nav>
-<nav class="rs-subnav" aria-label="Games"><div class="rs-in"><a class="rs-all" href="https://games.realsparks.net/">All games</a><span class="rs-cur" aria-current="page">Popeka!</span><a href="https://games.realsparks.net/creature-park/">Creature Park</a><a href="https://games.realsparks.net/thrink/">Thrink</a><a href="https://games.realsparks.net/xenofront/">Xenofront</a><a href="https://games.realsparks.net/scribble-siege/">Scribble Siege</a><a href="https://games.realsparks.net/breadcrumb/">Breadcrumb</a></div></nav>
+    <nav class="ss-topnav" aria-label="Real Sparks games">
+      <a href="https://games.realsparks.net/">← All Real Sparks games</a>
+      <a href="https://realsparks.net/">realsparks.net</a>
+    </nav>
     <div id="appBackdrop" aria-hidden="true"><div id="backdropBubbles"></div></div>
     <header id="topbar">
       <button id="backBtn" class="icon-btn hidden" aria-label="Back to level map">
