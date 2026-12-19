@@ -1,18 +1,17 @@
 # Popeka!
 
-A bright, brain-off bubble-popping game for kids and adults. Tap any connected group of two or more matching color bubbles to pop the whole group, bubbles fall, empty columns slide together, and the goal is to clear the board before your taps run out. Every color carries its own symbol, leftover single bubbles pop themselves in a celebration finish, and special bubbles join along the way: a wild rainbow bubble (level 9), Boom bubbles that splash-pop everything touching their group (level 31), and Ice bubbles that melt after two pops next to them (level 41).
+A little bubble-popping escape. Pop a small group now, or clear a path to bring two groups together and make a bigger one.
 
-- 500 short levels in thirty-five themed groups, every board generated to be clearable
-- Levels unlock one by one: beat a level to open the next, finished levels stay replayable
-- A simple on-screen tutorial the first time each new bubble appears
-- A generous tap budget per level; run out and you simply try again
-- Stars for beating par, never required for progress
-- Forgiving throughout: unlimited undo, free restart, resume where you left off
-- A front door with Continue that resumes your game exactly where you left off
-- No timers, no lives, no ads, no purchases
+**Play:** https://mphaber.github.io/popeka/
 
-Play: https://mphaber.github.io/popeka/
+- **Journey:** 60 levels across five worlds, with 15 friends to discover.
+- **Daily:** a fresh board every day.
+- **Unwind:** a relaxed board with no pressure.
 
-Note: this repository previously hosted Rainbow Rings, which was retired after playtesting; Rainbow Pop replaced it at the same address on Oct 24, 2026, grew to 100 levels and then 300 levels the same day, and was renamed Poptastic! later that day and Popeka! on Oct 27, 2026, ahead of its public release. The repository itself was renamed from rainbow- to poptastic on Oct 25, 2026, and from poptastic to popeka on Oct 27, 2026, which moved the play address above; saved progress carries over because it is stored against the mphaber.github.io domain, not the repository path.
+Play at your own pace, with mouse, touch, or keyboard.
 
-Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.
+Returning players: the original 500 levels are still here at https://mphaber.github.io/popeka/original/
+
+More games: https://games.realsparks.net/
+
+Popeka! / Created by Matthew Haber / © 2026 Real Sparks. All rights reserved.
